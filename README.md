@@ -1,5 +1,7 @@
 # Typing-Based Biomarker Classification for Parkinson's Disease
 
+Full write-up: [Keystroke Dynamics to Detect Parkinson's](https://junaydelahi.dev/projects/parkinsons-keystroke.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+
 A reproducible benchmark testing whether keystroke timing dynamics can separate
 Parkinson's Disease (PD) patients from controls under leakage-resistant
 evaluation, using the Tappy keystroke dataset.
