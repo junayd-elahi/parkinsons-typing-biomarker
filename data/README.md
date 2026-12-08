@@ -1,7 +1,7 @@
 # Data
 
 The dataset is not committed. Download the Tappy Keystroke Data from PhysioNet:
-https://physionet.org/content/tappy-keystroke/1.0.0/
+https://physionet.org/content/tappy/1.0.0/
 
 Extract it so this folder contains:
 
