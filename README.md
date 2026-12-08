@@ -13,6 +13,21 @@ showing that previously reported results on this dataset do not generalise once
 the same participant is prevented from appearing in both training and test
 folds.
 
+## Results
+
+131 participants (98 Parkinson's, 33 controls), 51 features, mean over 5 outer folds of nested subject-wise cross-validation:
+
+| Metric | Majority baseline | Random Forest | XGBoost |
+|---|---|---|---|
+| Accuracy | 0.748 | 0.680 | 0.718 |
+| F1 | 0.855 | 0.807 | 0.834 |
+| PR-AUC | - | 0.708 | 0.692 |
+| Controls correctly identified | 0 of 33 | 1 of 33 | 1 of 33 |
+
+- **Feature ablation:** the 20 central-tendency features gave the best PR-AUC (0.770 RF, 0.771 XGBoost), better than all 51 combined.
+- **Feature stability:** fold-specific stable subsets averaged about five features and varied by fold; retraining on them raised PR-AUC to 0.751 but found at most 2 of 33 controls.
+- **SMOTE:** raised correctly identified controls to 4 (RF) and 8 (XGBoost) but misclassified 34 of 98 Parkinson's participants.
+
 ## Why this matters
 
 Many keystroke-based PD studies report high accuracy by splitting data at the
