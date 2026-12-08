@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+.venv/
+.idea/
+
+# Dataset (see data/README.md)
+data/*
+!data/README.md
+
+# Generated outputs
+*.csv
+*.xlsx
+fig_*.png
