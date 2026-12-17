@@ -1,17 +1,12 @@
-# Typing-Based Biomarker Classification for Parkinson's Disease
+# Parkinson's detection from Tappy keystrokes using nested cross-validation
 
-Full write-up: [Keystroke Dynamics to Detect Parkinson's](https://junaydelahi.dev/projects/parkinsons-keystroke.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+Can a model distinguish people with Parkinson's from controls using typing rhythm alone? For my final-year project I extracted 51 timing features from 131 participants in the Tappy keystroke dataset.
 
-A reproducible benchmark testing whether keystroke timing dynamics can separate
-Parkinson's Disease (PD) patients from controls under leakage-resistant
-evaluation, using the Tappy keystroke dataset.
+**Neither Random Forest nor XGBoost beat the majority-class baseline on accuracy or F1.** Each model correctly identified just one of the 33 controls. Predicting Parkinson's for everyone would already give about 75% accuracy because 98 of the 131 participants had Parkinson's.
 
-**Headline finding:** under subject-wise cross-validation that prevents data
-leakage, neither Random Forest nor XGBoost reliably separates PD from control
-above a majority-class baseline. This contributes a reproducible benchmark
-showing that previously reported results on this dataset do not generalise once
-the same participant is prevented from appearing in both training and test
-folds.
+The [training code](src/03_train.py) uses nested cross-validation grouped by participant. Three inner folds tune each model. Five outer folds estimate performance on people excluded from tuning.
+
+[Methods and results by Junayd Elahi](https://junaydelahi.dev/projects/parkinsons-keystroke.html) · [Portfolio](https://junaydelahi.dev/)
 
 ## Results
 
